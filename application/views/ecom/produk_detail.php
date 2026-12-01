@@ -15,6 +15,8 @@
 </div>
 <?php endif; ?>
 
+<?php $banyak_gambar = count($list_gambar); ?>
+
 <div class="container mb-3 mt-4">
     <div class="p-5 mb-4 bg-light rounded-3">
         <div class="container-fluid py-1 text-center">
@@ -35,6 +37,8 @@
                 <div><img src="<?= base_url('uploads/produk') ?>/<?= $gambar['nama_gambar'] ?>" alt="" class="image-produk img-fluid"></div>
                 <?php endforeach ?>
             </div>
+
+            <?php if ($banyak_gambar > 1) : ?>
             <div class="col-12 p-2">
                 <div class="slider-nav">
                     <?php foreach ($list_gambar as $gambar) : ?>
@@ -42,6 +46,7 @@
                     <?php endforeach ?>
                 </div>
             </div>
+            <?php endif; ?>
         </div>
 
         <div class="col">
@@ -56,7 +61,7 @@
                         <form action="<?= base_url('keranjang/tambah') ?>" method="post">
                             <input type="hidden" name="id_produk" value="<?= $produk['id_produk'] ?>">
                             <div class="input-group">
-                                <input class="form-control" name="jumlah" type="number" value="1">
+                                <input class="form-control" name="jumlah" type="number" value="1" min="1" max="<?= $produk['stok'] ?>">
                             </div>
                             <div class="product-buttons mt-4 mb-4">
                                 <button type="submit" class="btn btn-primary"><i class="fa fa-shopping-cart"></i>
@@ -66,7 +71,7 @@
                     </div>
 
                     <div class="deskripsi">
-                        <h4>Deskripsi:/M4</h4>
+                        <h4>Deskripsi:</h4>
                         <p><?= $produk['deskripsi'] ?></p>
                     </div>
                 </div>
@@ -77,7 +82,8 @@
 
 <script>
     $(document).ready(function() {
-        console.log('lucing garong')
+        <?php if ($banyak_gambar > 1) : ?>
+        // lebih dari 1 gambar: slider utama + thumbnail saling terhubung
         $('.product-slick').slick({
             slidesToShow: 1,
             slidesToScroll: 1,
@@ -93,8 +99,14 @@
             centerMode: true,
             focusOnSelect: true
         });
-        // $('.your-class').slick({
-        //  setting - name: setting - value
-        //  });
+        <?php else : ?>
+        // hanya 1 gambar: slider utama saja tanpa thumbnail
+        $('.product-slick').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: false,
+            fade: true
+        });
+        <?php endif; ?>
     });
 </script>

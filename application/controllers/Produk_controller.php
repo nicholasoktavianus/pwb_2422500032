@@ -24,11 +24,21 @@ class Produk_controller extends CI_Controller
             die;
         }
 
+        // nama kolom kategori bisa berbeda-beda, cek keduanya
+        $kategori_id = $produk['kategori_id'] ?? $produk['categori_id'] ?? null;
+        $kategori = $kategori_id ? $this->produk_kategori_model->get_by_id($kategori_id) : null;
+
+        // jika kategori tidak ditemukan, beri nilai default agar view tidak error
+        if (!$kategori) {
+            $kategori = ['nama' => 'Produk'];
+        }
+
         $data['produk'] = $produk;
-        $data['gambar'] = $this->produk_gambar_model->get_by_produk_id($id);
-        $data['kategori'] = $this->produk_kategori_model->get_by_id($produk['kategori_id']);
-        $this->load->view('com/template/header');
-        $this->load->view('com/produk_detail', $data);
-        $this->load->view('com/template/footer');
+        $data['list_gambar'] = $this->produk_gambar_model->get_by_produk_id($id);
+        $data['kategori'] = $kategori;
+
+        $this->load->view('ecom/template/header');
+        $this->load->view('ecom/produk_detail', $data);
+        $this->load->view('ecom/template/footer');
     }
 }
